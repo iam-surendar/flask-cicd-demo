@@ -37,10 +37,9 @@ jobs:
          key: ${{ secrets.EC2_SSH_KEY }}
          script: |
           whoami
-          docker --version
-          docker pull ${{ secrets.DOCKER_USERNAME }}/flask-app:latest
-          docker stop flask-app || true
-          docker rm flask-app || true
-          docker run -d --restart unless-stopped --name flask-app -p 80:5000 ${{ secrets.DOCKER_USERNAME }}/flask-app:latest
+          sudo docker pull ${{ secrets.DOCKER_USERNAME }}/flask-app:latest
+          sudo docker stop flask-app || true
+          sudo docker rm flask-app || true
+          sudo docker run -d --restart unless-stopped --name flask-app -p 80:5000 ${{ secrets.DOCKER_USERNAME }}/flask-app:latest
 
 
